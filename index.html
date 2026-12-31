@@ -1,0 +1,1086 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Happy New Year 2027</title>
+  <meta name="claude:search"
+    content="An animated Happy New Year 2027 e-card: a wax-sealed envelope on a starry crimson backdrop that you tap to open, unfolding into a handwritten letter while fireworks and confetti burst across the screen. Looks like a festive greeting-card animation, similar to a digital pop-up card.">
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎆</text></svg>">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Cormorant+Garamond:ital@0;1&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg1: #6b0309;
+      --bg2: #3a0105;
+      --paper-back: #cfc4b4;
+      --paper-front: #f4efe2;
+      --paper-flap: #e9e0cf;
+      --rib1: #b8321a;
+      --rib2: #e85a30;
+      --rib3: #d9421f;
+      --seal1: #d9452f;
+      --seal2: #9c1410;
+      --seal3: #6d0705;
+      --seal-text: #ffd9a0;
+      --letter-bg: #fffaf0;
+      --letter-line: #dcc9b8;
+      --ink: #8a1c22;
+      --tap: #fff3e0;
+      color-scheme: dark;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    html {
+      min-height: 100%;
+      overflow-x: hidden;
+      overflow-x: clip
+    }
+
+    body {
+      min-height: 100%;
+      overflow-x: hidden;
+      overflow-x: clip;
+      background:
+        radial-gradient(ellipse at 50% -10%, #ffdca355 0%, transparent 55%) no-repeat fixed,
+        radial-gradient(circle, #fff3 1px, transparent 1.5px) 0 0/26px 26px repeat,
+        radial-gradient(ellipse at center, var(--bg1), var(--bg2) 85%) no-repeat fixed;
+      color: var(--ink);
+      font-family: 'Dancing Script', cursive;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    .main-stage {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      position: relative;
+      z-index: 1;
+      padding: 16px;
+      overflow-x: hidden;
+      overflow-x: clip
+    }
+
+    .intro-2026,
+    .intro,
+    .envelope-section {
+      grid-area: 1 / 1;
+      display: grid;
+      place-items: center;
+      position: relative;
+      text-align: center
+    }
+
+    .intro-2026 {
+      opacity: 1;
+      transform: translateY(0) scale(1) rotate(0deg);
+      filter: blur(0px);
+      visibility: visible;
+      pointer-events: auto;
+      transition: opacity .55s ease, transform .55s ease, filter .55s ease, visibility .55s
+    }
+
+    .year-2026 {
+      font: 700 clamp(6.5rem, 32vw, 17rem)/1 'Dancing Script', cursive;
+      display: inline-flex;
+      justify-content: center;
+      perspective: 700px;
+      filter: drop-shadow(0 6px 12px #0007)
+    }
+
+    .year-2026 span {
+      display: inline-block;
+      background: linear-gradient(120deg, #fff6e5 20%, #ffd9a0 45%, #c4b299 70%, #fff6e5 95%);
+      background-size: 220% 220%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-stroke: 0.025em #e8dcc8;
+      opacity: 0;
+      transform-origin: center bottom;
+      animation:
+        digitIn .85s cubic-bezier(.22, 1.28, .36, 1) var(--d, .5s) forwards,
+        digitFloat 3.2s ease-in-out calc(var(--d, .5s) + .85s) infinite,
+        shimmer26 4s linear infinite
+    }
+
+    .year-2026 span:nth-child(1) { --d: .5s }
+    .year-2026 span:nth-child(2) { --d: .62s }
+    .year-2026 span:nth-child(3) { --d: .74s }
+    .year-2026 span:nth-child(4) { --d: .86s }
+
+    @keyframes digitIn {
+      0% {
+        opacity: 0;
+        transform: translateY(36px) rotateX(-75deg) scale(.7)
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) rotateX(0deg) scale(1)
+      }
+    }
+
+    @keyframes digitFloat {
+      0%, 100% {
+        transform: translateY(0) rotate(0deg)
+      }
+      50% {
+        transform: translateY(-10px) rotate(2deg)
+      }
+    }
+
+    @keyframes shimmer26 {
+      0% {
+        background-position: 0% 50%
+      }
+      100% {
+        background-position: 220% 50%
+      }
+    }
+
+    .farewell-hint {
+      margin-top: 10px;
+      color: var(--tap);
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1.15rem, 3.5vw, 1.45rem);
+      opacity: .85
+    }
+
+    .intro {
+      opacity: 0;
+      transform: scale(1.06);
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity .45s ease .15s, transform .45s ease .15s, visibility .45s .15s
+    }
+
+    body.show-2027 .intro-2026,
+    body.show-letter .intro-2026 {
+      opacity: 0;
+      transform: translateY(-48px) scale(.82) rotate(-4deg);
+      filter: blur(8px);
+      visibility: hidden;
+      pointer-events: none
+    }
+
+    body.show-2027 .intro {
+      opacity: 1;
+      transform: scale(1);
+      visibility: visible;
+      pointer-events: auto
+    }
+
+    .envelope-section {
+      opacity: 0;
+      transform: scale(.92);
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity .35s ease 0s, transform .35s ease 0s, visibility .35s 0s
+    }
+
+    body.show-letter .intro {
+      opacity: 0;
+      transform: scale(.92);
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity .35s ease 0s, transform .35s ease 0s, visibility .35s 0s
+    }
+
+    body.show-letter .envelope-section {
+      opacity: 1;
+      transform: scale(1);
+      visibility: visible;
+      pointer-events: auto;
+      transition: opacity .45s ease .2s, transform .45s ease .2s, visibility .45s .2s
+    }
+
+    .intro-2027-wrap {
+      position: relative;
+      display: inline-grid;
+      place-items: center;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent
+    }
+
+    #text-fx {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: auto;
+      touch-action: none;
+      z-index: 2;
+      filter: drop-shadow(0 6px 8px #0007);
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent
+    }
+
+    .grain-2027 {
+      font: 700 clamp(6.5rem, 32vw, 17rem)/1 'Dancing Script', cursive;
+      background-color: #d4af37;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.65 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 140px 140px;
+      background-blend-mode: multiply;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-stroke: 0.035em #d4af37;
+      filter: drop-shadow(0 6px 10px #0007)
+    }
+
+    .hover-hint {
+      position: relative;
+      z-index: 5;
+      margin-top: 14px;
+      color: var(--tap);
+      font-size: clamp(1.35rem, 4.5vw, 1.75rem);
+      opacity: 1;
+      text-shadow: 0 2px 6px #0008
+    }
+
+    .hint-touch {
+      display: none
+    }
+
+    @media (hover: none), (pointer: coarse) {
+      .hint-mouse {
+        display: none
+      }
+
+      .hint-touch {
+        display: inline
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hover-hint {
+        display: none
+      }
+    }
+
+    .open-btn {
+      position: relative;
+      z-index: 5;
+      margin-top: 22px;
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.35rem;
+      color: var(--tap);
+      background: linear-gradient(135deg, #ffffff26, #d4af3733);
+      border: 1px solid #ffd9a088;
+      border-radius: 30px;
+      padding: 10px 26px;
+      cursor: pointer;
+      backdrop-filter: blur(4px);
+      box-shadow: 0 6px 18px #0005;
+      transition: transform .2s, background .2s, box-shadow .2s;
+      animation: pulse 1.8s ease-in-out infinite
+    }
+
+    .open-btn:hover {
+      background: linear-gradient(135deg, #ffffff38, #d4af3755);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px #0006
+    }
+
+    .open-btn:active {
+      transform: translateY(0)
+    }
+
+    #stars {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center
+    }
+
+    .stage {
+      position: relative;
+      width: min(92vw, 520px);
+      height: clamp(250px, 52vw, 330px);
+      margin-top: 0;
+      transition: margin .9s .9s
+    }
+
+    .back,
+    .front,
+    .flap {
+      position: absolute;
+      inset: 0
+    }
+
+    .back {
+      background: var(--paper-back);
+      box-shadow: 0 24px 44px #0008, 0 0 0 1px #0003 inset;
+      border-radius: 3px
+    }
+
+    .front {
+      z-index: 3;
+      background: var(--paper-front);
+      clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%);
+      filter: brightness(.97)
+    }
+
+    .flap {
+      z-index: 4;
+      height: 58%;
+      background: var(--paper-flap);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top;
+      transition: transform .7s .5s, z-index 0s .9s;
+      box-shadow: 0 2px 6px #0003 inset
+    }
+
+    .rib {
+      position: absolute;
+      z-index: 5;
+      background: linear-gradient(90deg, var(--rib1), var(--rib2), var(--rib1));
+      transition: transform .6s .3s, opacity .6s .3s;
+      box-shadow: 0 1px 3px #0004
+    }
+
+    .v {
+      left: calc(50% - 13px);
+      top: 0;
+      width: 26px;
+      height: 100%
+    }
+
+    .h {
+      top: calc(56% - 13px);
+      left: 0;
+      height: 26px;
+      width: 100%;
+      background: var(--rib3)
+    }
+
+    .seal {
+      position: absolute;
+      z-index: 6;
+      left: 50%;
+      top: 56%;
+      width: 84px;
+      height: 84px;
+      translate: -50% -50%;
+      filter: drop-shadow(0 3px 5px #0006)
+    }
+
+    .seal i {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      border-radius: 46% 54% 50% 50%/52% 48% 52% 48%;
+      background: radial-gradient(circle at 35% 30%, var(--seal1), var(--seal2) 60%, var(--seal3));
+      box-shadow: inset 0 0 0 8px #0002, 0 4px 8px #0006;
+      color: var(--seal-text);
+      font: 700 1.6rem 'Dancing Script', cursive;
+      clip-path: polygon(0 0, 56% 0, 44% 35%, 58% 62%, 46% 100%, 0 100%);
+      transition: transform .6s, opacity .4s .2s
+    }
+
+    .seal i+i {
+      clip-path: polygon(56% 0, 100% 0, 100% 100%, 46% 100%, 58% 62%, 44% 35%)
+    }
+
+    .open .seal i {
+      transform: translate(-45px, 30px) rotate(-35deg);
+      opacity: 0
+    }
+
+    .open .seal i+i {
+      transform: translate(45px, 30px) rotate(35deg)
+    }
+
+    #open {
+      position: absolute;
+      inset: 0;
+      z-index: 7;
+      background: none;
+      border: 0;
+      cursor: pointer
+    }
+
+    #open:focus-visible {
+      outline: 3px solid #fff;
+      outline-offset: 8px
+    }
+
+    .tap {
+      position: absolute;
+      top: calc(100% + 22px);
+      width: 100%;
+      text-align: center;
+      color: var(--tap);
+      font-size: 1.4rem;
+      animation: pulse 1.8s ease-in-out infinite
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: .65
+      }
+
+      50% {
+        opacity: 1
+      }
+    }
+
+    .letter {
+      position: absolute;
+      z-index: 2;
+      left: 5%;
+      width: 90%;
+      bottom: 8px;
+      height: 220px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+      background: var(--letter-bg) repeating-linear-gradient(transparent 0 29px, var(--letter-line) 29px 30px);
+      transform: translateY(0) scale(.82) rotate(-4deg);
+      box-shadow: 0 10px 24px #0000;
+      transition: height .9s 1.2s, transform 1.15s 1.2s cubic-bezier(.17, .9, .3, 1.5), box-shadow 1.15s 1.2s, z-index 0s 1.4s;
+      overflow: hidden;
+      visibility: hidden;
+      border-radius: 2px
+    }
+
+    .letter .date,
+    .letter h1,
+    .letter .year,
+    .letter p {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity .6s, transform .6s
+    }
+
+    .letter .date {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1.1rem, 2.8vw, 1.35rem)
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 6vw, 3.2rem);
+      line-height: 1.1
+    }
+
+    .year {
+      font-size: clamp(4.2rem, 11vw, 5.8rem);
+      font-weight: 700;
+      line-height: 1.15;
+      background: linear-gradient(90deg, #9c1410, #d9421f, #9c1410);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent
+    }
+
+    .letter p {
+      font-size: clamp(1.2rem, 3.2vw, 1.5rem);
+      line-height: 30px;
+      margin-top: 4px
+    }
+
+    .open .letter .date {
+      transition-delay: 1.9s
+    }
+
+    .open .letter h1 {
+      transition-delay: 2.05s
+    }
+
+    .open .letter .year {
+      transition-delay: 2.2s
+    }
+
+    .open .letter p {
+      transition-delay: 2.4s
+    }
+
+    .open .letter .date,
+    .open .letter h1,
+    .open .letter .year,
+    .open .letter p {
+      opacity: 1;
+      transform: translateY(0)
+    }
+
+    .open .rib {
+      transform: scale(1.6) rotate(20deg);
+      opacity: 0;
+      pointer-events: none
+    }
+
+    .open .flap {
+      transform: rotateX(180deg);
+      z-index: 1
+    }
+
+    .open .letter {
+      visibility: visible;
+      z-index: 6;
+      height: clamp(410px, 78vw, 500px);
+      transform: translateY(-40px) scale(1) rotate(0deg);
+      box-shadow: 0 18px 36px #0005
+    }
+
+    .open {
+      margin-top: clamp(140px, 24vh, 220px)
+    }
+
+    .open .tap,
+    .open #open {
+      display: none
+    }
+
+    .replay {
+      position: absolute;
+      top: calc(100% + 22px);
+      width: 100%;
+      text-align: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .6s 2.4s
+    }
+
+    .open .replay {
+      opacity: 1;
+      pointer-events: auto
+    }
+
+    .replay button {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.2rem;
+      color: var(--tap);
+      background: #ffffff22;
+      border: 1px solid #ffffff55;
+      border-radius: 30px;
+      padding: 8px 22px;
+      cursor: pointer;
+      backdrop-filter: blur(2px)
+    }
+
+    .replay button:hover {
+      background: #ffffff33
+    }
+
+    canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 10
+    }
+
+    .curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      pointer-events: none
+    }
+
+    .curtain span {
+      width: 50%;
+      height: 100%;
+      background:
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, .04) 0 18px, rgba(0, 0, 0, .18) 18px 36px),
+        linear-gradient(180deg, #520208, #280003);
+      box-shadow: inset 0 0 40px #0009;
+      will-change: transform;
+      transition: transform .65s cubic-bezier(.77, 0, .175, 1)
+    }
+
+    .curtain.curtain-open span {
+      transition-duration: 1.25s
+    }
+
+    .curtain span:first-child {
+      border-right: 2px solid #d4af3799;
+      transform: translateX(0)
+    }
+
+    .curtain span:last-child {
+      border-left: 2px solid #d4af3799;
+      transform: translateX(0)
+    }
+
+    .curtain.curtain-open span:first-child {
+      transform: translateX(-102%)
+    }
+
+    .curtain.curtain-open span:last-child {
+      transform: translateX(102%)
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      .curtain {
+        display: none
+      }
+
+      .year-2026 span {
+        opacity: 1
+      }
+
+      * {
+        transition: none !important;
+        animation: none !important
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="curtain" aria-hidden="true"><span></span><span></span></div>
+  <canvas id="stars"></canvas>
+  <main class="main-stage">
+  <section class="intro-2026">
+    <div>
+      <div class="year-2026" aria-label="2026"><span>2</span><span>0</span><span>2</span><span>6</span></div>
+      <div class="farewell-hint">Ready for a brand new chapter ✨</div>
+      <button type="button" class="open-btn" id="welcome2027Btn">✨ Welcome 2027 ✨</button>
+    </div>
+  </section>
+  <section class="intro">
+    <div>
+      <div class="intro-2027-wrap">
+        <div class="grain-2027" id="grain2027">2027</div>
+        <canvas id="text-fx" aria-hidden="true"></canvas>
+      </div>
+      <div class="hover-hint">
+        <span class="hint-mouse">✨ Hover over 2027 ✨</span>
+        <span class="hint-touch">✨ Touch &amp; drag on 2027 ✨</span>
+      </div>
+      <button type="button" class="open-btn" id="scrollOpenBtn">✨ Open Letter ✨</button>
+    </div>
+  </section>
+  <section class="envelope-section">
+    <div class="wrap">
+      <div class="stage" id="s">
+        <div class="back"></div>
+        <article class="letter" aria-live="polite">
+          <div class="date">1 January</div>
+          <h1>Happy New Year</h1>
+          <div class="year">2027</div>
+          <p>May your days be bright, your heart be light and every dream come a little closer. Cheers to new
+            beginnings! 🥂</p>
+        </article>
+        <div class="front"></div>
+        <div class="flap"></div>
+        <div class="rib v"></div>
+        <div class="rib h"></div>
+        <div class="seal" aria-hidden="true"><i>2027</i><i>2027</i></div>
+        <button id="open" aria-label="Open envelope"></button>
+        <div class="tap">✨ Tap to open ✨</div>
+        <div class="replay"><button id="replay">✨ Replay 2027 ✨</button></div>
+      </div>
+    </div>
+  </section>
+  </main>
+  <canvas id="c"></canvas>
+  <script>
+    // twinkling starfield behind everything
+    (function () {
+      const sc = document.getElementById('stars'), sx = sc.getContext('2d');
+      let stars = [];
+      function size() {
+        sc.width = innerWidth; sc.height = innerHeight;
+        stars = Array.from({ length: Math.floor(innerWidth * innerHeight / 9000) }, () => ({
+          x: Math.random() * innerWidth, y: Math.random() * innerHeight * .75,
+          r: Math.random() * 1.4 + .3, p: Math.random() * 6.28, s: Math.random() * .02 + .01
+        }));
+      }
+      function draw() {
+        sx.clearRect(0, 0, sc.width, sc.height);
+        for (const st of stars) {
+          st.p += st.s;
+          sx.globalAlpha = .4 + .6 * Math.abs(Math.sin(st.p));
+          sx.fillStyle = '#fff';
+          sx.beginPath(); sx.arc(st.x, st.y, st.r, 0, 6.29); sx.fill();
+        }
+        sx.globalAlpha = 1;
+        requestAnimationFrame(draw);
+      }
+      onresize = size; size();
+      if (!matchMedia('(prefers-reduced-motion:reduce)').matches) draw();
+    })();
+
+    // gentle falling snow
+    (function () {
+      if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+      const sn = document.createElement('canvas');
+      sn.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:0';
+      document.body.insertBefore(sn, document.getElementById('stars').nextSibling);
+      const nx = sn.getContext('2d');
+      let flakes = [];
+      function size() {
+        sn.width = innerWidth; sn.height = innerHeight;
+        flakes = Array.from({ length: Math.floor(innerWidth / 18) }, () => ({
+          x: Math.random() * innerWidth, y: Math.random() * innerHeight,
+          r: Math.random() * 2.5 + 1, v: Math.random() * .6 + .3, d: Math.random() * 2 - 1
+        }));
+      }
+      function draw() {
+        nx.clearRect(0, 0, sn.width, sn.height);
+        nx.fillStyle = '#ffffffcc';
+        for (const f of flakes) {
+          nx.beginPath(); nx.arc(f.x, f.y, f.r, 0, 6.29); nx.fill();
+          f.y += f.v; f.x += f.d * .3;
+          if (f.y > sn.height) { f.y = -5; f.x = Math.random() * sn.width }
+        }
+        requestAnimationFrame(draw);
+      }
+      onresize = (() => { const prev = onresize; return e => { prev && prev(e); size() } })();
+      size(); draw();
+    })();
+
+    const s = document.getElementById('s'), c = document.getElementById('c'), x = c.getContext('2d');
+    const colors = ['#ffd166', '#fff', '#ff7a59', '#f4a6b8', '#d4af37'];
+    let bits = [];
+    function burst(px, py) {
+      for (let i = 0; i < 120; i++) {
+        const a = Math.random() * 6.28, v = Math.random() * 9 + 2;
+        bits.push({ x: px, y: py, dx: Math.cos(a) * v, dy: Math.sin(a) * v - 5, r: Math.random() * 6, c: colors[i % 5], life: 160 });
+      }
+    }
+    function draw() {
+      x.clearRect(0, 0, c.width, c.height);
+      for (const k of bits) if (k.fw) { x.globalAlpha = Math.max(k.life / 70, 0); x.fillStyle = k.c; x.beginPath(); x.arc(k.x, k.y, 2.5, 0, 6.29); x.fill(); k.x += k.dx; k.y += k.dy; k.dx *= .96; k.dy = k.dy * .96 + .04; k.life-- }
+      x.globalAlpha = 1;
+      bits = bits.filter(b => b.life-->0);
+      for (const b of bits) {
+        if (b.fw) continue;
+        b.dx *= .98; b.dy = b.dy * .98 + .18; b.x += b.dx; b.y += b.dy; b.r += .15;
+        x.save(); x.translate(b.x, b.y); x.rotate(b.r); x.fillStyle = b.c; x.fillRect(-4, -2, 8, 5 * Math.abs(Math.sin(b.r)) + 1); x.restore();
+      }
+      requestAnimationFrame(draw);
+    }
+    const size = () => { c.width = innerWidth; c.height = innerHeight };
+    onresize = size; size(); draw();
+    function firework() {
+      const px = c.width * (.15 + Math.random() * .7), py = c.height * (.08 + Math.random() * .3), col = colors[Math.random() * 5 | 0];
+      for (let i = 0; i < 60; i++) {
+        const a = i / 60 * 6.283, v = i % 2 ? 4.5 : 2.8;
+        bits.push({ fw: 1, x: px, y: py, dx: Math.cos(a) * v, dy: Math.sin(a) * v, c: col, life: 70 });
+      }
+    }
+    let fwInterval = 0;
+    function party() {
+      clearInterval(fwInterval);
+      for (let n = 0; n < 6; n++)setTimeout(firework, 1800 + n * 550);
+      fwInterval = setInterval(() => { if (!document.hidden) firework() }, 2600);
+      burst(c.width / 2, c.height / 2);
+      [[.2, .25, 500], [.8, .2, 1000], [.5, .15, 1600]].forEach(([a, b, t]) => setTimeout(() => burst(c.width * a, c.height * b), t));
+    }
+    function openEnvelope() {
+      if (s.classList.contains('open')) return;
+      s.classList.add('open');
+      if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
+        setTimeout(party, 1400);
+        onclick = e => burst(e.clientX, e.clientY);
+      }
+    }
+    document.getElementById('welcome2027Btn').onclick = () => {
+      document.body.classList.add('show-2027');
+      if (window.reveal2027Particles) window.reveal2027Particles();
+      if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
+        burst(c.width / 2, c.height / 2);
+        setTimeout(firework, 220);
+        setTimeout(firework, 480);
+      }
+    };
+    document.getElementById('scrollOpenBtn').onclick = () => {
+      document.body.classList.add('show-letter');
+    };
+    document.getElementById('open').onclick = openEnvelope;
+    const curtain = document.querySelector('.curtain');
+    if (curtain) setTimeout(() => curtain.classList.add('curtain-open'), 220);
+
+    document.getElementById('replay').onclick = (e) => {
+      e.stopPropagation();
+      clearInterval(fwInterval);
+      fwInterval = 0;
+      onclick = null;
+      if (curtain && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
+        curtain.classList.remove('curtain-open');
+        setTimeout(() => {
+          document.body.classList.remove('show-letter', 'show-2027');
+          s.classList.remove('open');
+          document.querySelectorAll('.year-2026 span').forEach((sp) => {
+            sp.style.animation = 'none';
+            void sp.offsetWidth;
+            sp.style.animation = '';
+          });
+          setTimeout(() => curtain.classList.add('curtain-open'), 120);
+        }, 680);
+      } else {
+        document.body.classList.remove('show-letter', 'show-2027');
+        s.classList.remove('open');
+      }
+    };
+
+    // interactive particle-repulsion hover effect on "2027"
+    (function () {
+      if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+      const el = document.getElementById('grain2027');
+      const cv = document.getElementById('text-fx');
+      if (!el || !cv) return;
+      const ctx = cv.getContext('2d');
+      const pad = 185;
+      let dpr = Math.min(window.devicePixelRatio || 1, 3);
+      const cols = ['#9e7b18', '#bfa030', '#d4af37', '#ecd06b'];
+      let buckets = [[], [], [], []];
+      let sharpCanvas = null;
+      let w = 0, h = 0, raf = 0, active = false;
+      const ptr = { x: -9999, y: -9999, inside: false };
+
+      function build() {
+        dpr = Math.min(window.devicePixelRatio || 1, 3);
+        const rect = el.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        w = Math.ceil(rect.width + pad * 2);
+        h = Math.ceil(rect.height + pad * 2);
+        cv.width = Math.ceil(w * dpr);
+        cv.height = Math.ceil(h * dpr);
+        cv.style.width = w + 'px';
+        cv.style.height = h + 'px';
+
+        const cs = getComputedStyle(el);
+        const fontStr = cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+        const strokeW = Math.max(4, parseFloat(cs.fontSize) * 0.045);
+
+        sharpCanvas = document.createElement('canvas');
+        sharpCanvas.width = cv.width;
+        sharpCanvas.height = cv.height;
+        const sctx = sharpCanvas.getContext('2d');
+        sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        sctx.font = fontStr;
+        sctx.textAlign = 'center';
+        sctx.textBaseline = 'middle';
+        sctx.fillStyle = '#d4af37';
+        sctx.lineWidth = strokeW;
+        sctx.lineJoin = 'round';
+        sctx.strokeStyle = '#d4af37';
+        sctx.strokeText('2027', w / 2, h / 2);
+        sctx.fillText('2027', w / 2, h / 2);
+        sctx.globalCompositeOperation = 'source-atop';
+        for (let i = 0; i < 900; i++) {
+          sctx.fillStyle = i % 2 ? 'rgba(255,240,180,0.22)' : 'rgba(90,60,5,0.22)';
+          sctx.fillRect(pad + Math.random() * rect.width, pad + Math.random() * rect.height, 1.5, 1.5);
+        }
+        sctx.globalCompositeOperation = 'source-over';
+
+        const off = document.createElement('canvas');
+        off.width = w;
+        off.height = h;
+        const octx = off.getContext('2d');
+        octx.font = fontStr;
+        octx.textAlign = 'center';
+        octx.textBaseline = 'middle';
+        octx.fillStyle = '#d4af37';
+        octx.lineWidth = strokeW;
+        octx.lineJoin = 'round';
+        octx.strokeStyle = '#d4af37';
+        octx.strokeText('2027', w / 2, h / 2);
+        octx.fillText('2027', w / 2, h / 2);
+
+        const img = octx.getImageData(0, 0, w, h).data;
+        const area = rect.width * rect.height;
+        const step = area > 110000 ? 3 : 2;
+        buckets = [[], [], [], []];
+        for (let y = 0; y < h; y += step) {
+          for (let x = 0; x < w; x += step) {
+            const a = img[(y * w + x) * 4 + 3];
+            if (a > 90) {
+              const g = Math.random();
+              const ci = g < 0.18 ? 0 : g < 0.45 ? 1 : g < 0.82 ? 2 : 3;
+              const seed = Math.random() * 6.283;
+              buckets[ci].push({
+                ox: x, oy: y, x: x, y: y, vx: 0, vy: 0,
+                s: step,
+                seed: seed,
+                jx: Math.cos(seed) * 0.45,
+                jy: Math.sin(seed) * 0.45
+              });
+            }
+          }
+        }
+        el.style.opacity = '0';
+        renderOnce();
+      }
+
+      function renderOnce() {
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, w, h);
+        if (sharpCanvas) ctx.drawImage(sharpCanvas, 0, 0, w, h);
+        for (let c = 0; c < 4; c++) {
+          const list = buckets[c];
+          for (let i = 0; i < list.length; i++) {
+            const p = list[i];
+            if (p.x !== p.ox || p.y !== p.oy) {
+              ctx.clearRect(p.ox, p.oy, p.s, p.s);
+            }
+          }
+        }
+        for (let c = 0; c < 4; c++) {
+          const list = buckets[c];
+          if (!list.length) continue;
+          ctx.fillStyle = cols[c];
+          for (let i = 0; i < list.length; i++) {
+            const p = list[i];
+            if (p.x !== p.ox || p.y !== p.oy) {
+              ctx.fillRect(Math.round(p.x), Math.round(p.y), p.s, p.s);
+            }
+          }
+        }
+      }
+
+      function tick() {
+        const baseR = Math.max(105, Math.min(180, w * 0.25));
+        const maxR = baseR * 1.15;
+        const maxR2 = maxR * maxR;
+        let moving = false;
+        for (let c = 0; c < 4; c++) {
+          const list = buckets[c];
+          for (let i = 0; i < list.length; i++) {
+            const p = list[i];
+            let pushed = false;
+            if (ptr.inside) {
+              const dx = p.x - ptr.x;
+              const dy = p.y - ptr.y;
+              const d2 = dx * dx + dy * dy;
+              if (d2 < maxR2) {
+                const dist = Math.sqrt(d2) || 0.001;
+                const ang = Math.atan2(dy, dx);
+                const r = baseR * (0.78 + 0.34 * Math.sin(ang * 5 + p.seed) * Math.cos(ang * 3 - p.seed));
+                if (dist < r) {
+                  const f = (1 - dist / r) * 13;
+                  p.vx += (dx / dist) * f + p.jx;
+                  p.vy += (dy / dist) * f + p.jy;
+                  pushed = true;
+                }
+              }
+            }
+            const hx = p.ox - p.x;
+            const hy = p.oy - p.y;
+            if (!pushed && hx === 0 && hy === 0 && p.vx === 0 && p.vy === 0) continue;
+            p.vx = (p.vx + hx * 0.11) * 0.8;
+            p.vy = (p.vy + hy * 0.11) * 0.8;
+            p.x += p.vx;
+            p.y += p.vy;
+            if (!pushed && Math.abs(p.ox - p.x) < 0.08 && Math.abs(p.oy - p.y) < 0.08 && Math.abs(p.vx) < 0.05 && Math.abs(p.vy) < 0.05) {
+              p.x = p.ox; p.y = p.oy; p.vx = 0; p.vy = 0;
+            } else {
+              moving = true;
+            }
+          }
+        }
+        renderOnce();
+        if (moving) {
+          raf = requestAnimationFrame(tick);
+        } else {
+          active = false;
+          raf = 0;
+        }
+      }
+
+      function wake() {
+        if (!active) {
+          active = true;
+          raf = requestAnimationFrame(tick);
+        }
+      }
+
+      window.reveal2027Particles = function () {
+        if (!w || !h) build();
+        const cx = w / 2, cy = h / 2;
+        for (let c = 0; c < 4; c++) {
+          const list = buckets[c];
+          for (let i = 0; i < list.length; i++) {
+            const p = list[i];
+            const ang = Math.atan2(p.oy - cy, p.ox - cx) + (Math.random() - 0.5) * 0.9;
+            const dist = 90 + Math.random() * 140;
+            p.x = p.ox + Math.cos(ang) * dist;
+            p.y = p.oy + Math.sin(ang) * dist;
+            p.vx = Math.cos(ang + 1.2) * 3;
+            p.vy = Math.sin(ang + 1.2) * 3;
+          }
+        }
+        wake();
+      };
+
+      let tapTimer = 0, dragging = false;
+      function updatePtr(e) {
+        const r = cv.getBoundingClientRect();
+        ptr.x = e.clientX - r.left;
+        ptr.y = e.clientY - r.top;
+        ptr.inside = true;
+        wake();
+      }
+
+      function releasePtr() {
+        clearTimeout(tapTimer);
+        ptr.inside = false;
+        dragging = false;
+        wake();
+      }
+
+      cv.addEventListener('pointerenter', updatePtr);
+      cv.addEventListener('pointermove', (e) => {
+        if (e.pointerType === 'touch') {
+          dragging = true;
+          clearTimeout(tapTimer);
+        }
+        updatePtr(e);
+      });
+      cv.addEventListener('pointerdown', (e) => {
+        dragging = false;
+        clearTimeout(tapTimer);
+        updatePtr(e);
+      });
+      cv.addEventListener('pointerup', (e) => {
+        if (e.pointerType === 'touch' && !dragging) {
+          tapTimer = setTimeout(releasePtr, 160);
+        } else {
+          releasePtr();
+        }
+      });
+      cv.addEventListener('pointerleave', releasePtr);
+      cv.addEventListener('pointercancel', releasePtr);
+
+      let resizeTimer = 0;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(build, 150);
+      });
+
+      (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(build);
+    })();
+  </script>
+</body>
+
+</html>
